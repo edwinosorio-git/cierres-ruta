@@ -1,0 +1,10 @@
+# Datos y copias: nunca al repositorio
+data/
+*.db
+*.xlsx
+
+# Claves
+.streamlit/secrets.toml
+
+__pycache__/
+.venv/

@@ -133,4 +133,4 @@ Python · Streamlit · pandas · SQLite · Google Sheets API (gspread) · pytest
 
 ---
 
-**Edwin Osorio** · Administrador de empresas y especialista en analítica de datos · [LinkedIn](https://www.linkedin.com/in/TU-USUARIO) · [Portafolio](https://TU-USUARIO.github.io)
+**Edwin Osorio** · Administrador de empresas y especialista en analítica de datos · [LinkedIn](https://www.linkedin.com/in/edwin-osorio-672405288) · [GitHub](https://github.com/edwinosorio-git)

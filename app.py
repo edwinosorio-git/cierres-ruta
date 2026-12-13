@@ -44,6 +44,16 @@ def demo_desactualizada(dias=3):
     return (datetime.now(db.ZONA).date() - ultimo).days > dias
 
 
+@st.cache_resource(ttl=3 * 3600, show_spinner="Preparando datos de demostración…")
+def preparar_demo():
+    """Una sola vez por proceso (y cada 3 horas), aunque entren varias sesiones a la vez."""
+    with db._LOCK:
+        if demo_desactualizada():
+            import generar_demo
+            generar_demo.main()
+    return True
+
+
 def preparar_datos():
     """Usa Google Sheets si los secretos lo indican; si no, SQLite local.
 
@@ -57,12 +67,14 @@ def preparar_datos():
         if alm.get("tipo") == "sheets":
             db.configurar("sheets", alm["hoja_id"], json.loads(alm["credenciales_json"]))
         db.inicializar()
-        if MODO_DEMO and db.modo() == "local" and demo_desactualizada():
-            import generar_demo
-            generar_demo.main()
+        if MODO_DEMO and db.modo() == "local":
+            preparar_demo()
     except Exception as ex:
-        st.error("No se pudo abrir la hoja de datos de Google. Revisa que la hoja esté "
-                 "compartida con la cuenta de servicio y que los secretos estén completos.")
+        if db.modo() == "sheets":
+            st.error("No se pudo abrir la hoja de datos de Google. Revisa que la hoja esté "
+                     "compartida con la cuenta de servicio y que los secretos estén completos.")
+        else:
+            st.error("No se pudo preparar la base de datos. Recarga la página en unos segundos.")
         st.caption(f"Detalle técnico: {type(ex).__name__}: {ex}")
         st.stop()
 

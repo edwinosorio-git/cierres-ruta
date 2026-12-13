@@ -70,8 +70,10 @@ def cierre(fecha, ruta, sector, precios, comision, pendiente):
 
 
 def main():
-    if db.DB_PATH.exists():
-        db.DB_PATH.unlink()
+    # Vaciar sin borrar el archivo: otra sesión de la app puede tenerlo abierto.
+    with db.conectar() as c:
+        for t in db.TABLAS + ["intentos_login", "ajustes"]:
+            c.execute(f"DROP TABLE IF EXISTS {t}")
     db.inicializar()
     hoy = datetime.now(db.ZONA).date()
     precios = {r: db.precios_ruta(r) for r in ("A", "B")}

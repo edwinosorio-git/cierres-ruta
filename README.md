@@ -2,7 +2,7 @@
 
 Aplicación web para que los vendedores de una distribuidora de agua registren el cierre de su ruta desde el celular, y para que el administrador vea ventas, utilidad, dinero pendiente y cuentas con proveedores.
 
-**[Probar la demo](https://ENLACE-DE-LA-DEMO.streamlit.app)** · datos inventados · claves: Ruta A `1111`, Ruta B `2222`, Administrador `0000`
+**[Probar la demo]([https://ENLACE-DE-LA-DEMO.streamlit.app](https://cierres-ruta-demo.streamlit.app/))** · datos inventados · claves: Ruta A `1111`, Ruta B `2222`, Administrador `0000`
 
 > Este proyecto está **en uso real** desde diciembre de 2026 en una distribuidora familiar de Ibagué, con dos rutas de venta. Este repositorio es la versión pública: precios, costos, nombres y datos son inventados.
 
